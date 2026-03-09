@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sagra San Mariano - Recensioni</title>
+    <link href="style/css/fontawesome.css" rel="stylesheet">
+    <link href="style/css/brands.css" rel="stylesheet">
+    <link href="style/css/solid.css" rel="stylesheet">
+    <link rel="stylesheet" href="style/styleRecensioni.css">
+    <link rel="shortcut icon" href="BertiClick.ico" />
+</head>
+<body>
+
+    <!-- GESTIONE LOGIN -->
+    <div id="login-overlay" class="popup">
+        <div class="login-card">
+            <h2 style="text-align: center;">Sagra di San Mariano</h2>
+            <div class="login-field">
+                <label>Username</label>
+                <input type="text" id="login-username" placeholder="Inserisci il tuo username">
+            </div>
+            <div class="login-field">
+                <label>Password</label>
+                <input type="password" id="login-password" placeholder="Inserisci la tua password">
+            </div>
+            <button id="btn-esegui-login">ACCEDI</button>
+            <div id="login-error" class="hidden">Credenziali errate. Riprova.</div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-container">
+            <h1 class="nav-title">SAGRA SAN MARIANO - Recensioni</h1>
+            
+            <div id="lastbtn">
+                <a href="index.html" class="nav-link"><i class="fa-solid fa-rotate-right"></i> Ricarica</a>
+                
+                <div class="user-dropdown">
+                    <div id="user-display" class="user-display-trigger"></div>
+                    <div id="dropdown-menu" class="dropdown-content hidden">
+                        <a href="admin.html" id="admin-link" class="dropdown-item hidden">
+                            <i class="fa-solid fa-gears"></i> <span>Pannello di controllo</span>
+                        </a>
+                        <button id="logout-btn">
+                            <span><i class="fa-solid fa-right-from-bracket"></i> Esci</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-star"></i></div>
+                <div class="stat-info">
+                    <h3 id="media-voto">0.0</h3>
+                    <p>Media Voto</p>
+                </div>
+            </div>
+            <div class="stat-card" style="border-left-color: #10b981;">
+                <div class="stat-icon" style="color: #10b981;"><i class="fa-solid fa-comments"></i></div>
+                <div class="stat-info">
+                    <h3 id="totale-recensioni">0</h3>
+                    <p>Recensioni Totali</p>
+                </div>
+            </div>
+            <div class="stat-card" style="border-left-color: #ef4444;">
+                <div class="stat-icon" style="color: #ef4444;"><i class="fa-solid fa-thumbs-down"></i></div>
+                <div class="stat-info">
+                    <h3 id="recensioni-negative">0</h3>
+                    <p>Criticità (Voto ≤ 2)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="tutte">Tutte</button>
+            <button class="filter-btn" data-filter="positive">Positive (4-5)</button>
+            <button class="filter-btn" data-filter="negative">Negative (1-3)</button>
+        </div>
+
+        <div id="grid-recensioni" class="reviews-grid">
+            <div class="loader"><i class="fa-solid fa-spinner fa-spin fa-2x"></i><br>Caricamento...</div>
+        </div>
+
+    </div>
+
+    <script src="script/scriptRecensioni.js"></script>
+</body>
+</html>

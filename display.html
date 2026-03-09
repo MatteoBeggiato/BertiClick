@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BertiClick - Display</title>
+    
+    <link href="style/css/fontawesome.css" rel="stylesheet">
+    <link href="style/css/brands.css" rel="stylesheet">
+    <link href="style/css/solid.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style/styleDisplay.css">
+    <link rel="shortcut icon" href="BertiClick.ico" />
+</head>
+<body>
+
+    <div id="login-overlay" class="popup">
+        <div class="login-card">
+            <div class="login-logo"><i class="fa-solid fa-store"></i></div>
+            <h2>Bentornato!</h2>
+            <p class="login-subtitle">Sagra di San Mariano</p>
+            <div class="login-field">
+                <div class="input-with-icon">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="login-username" placeholder="Inserisci username">
+                </div>
+            </div>
+            <div class="login-field">
+                <div class="input-with-icon">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="login-password" placeholder="Inserisci password">
+                </div>
+            </div>
+            <button id="btn-esegui-login"><span>ACCEDI</span> <i class="fa-solid fa-arrow-right-to-bracket"></i></button>
+            <div id="login-error" class="hidden">Credenziali errate.</div>
+        </div>
+    </div>
+
+    <nav>
+        <div class="nav-left brand-logo">
+            <div class="logo-icon">SM</div>
+            <div class="logo-text">
+                <h3>Sagra</h3>
+                <span>San Mariano</span>
+            </div>
+        </div>
+        <div class="nav-center"><div id="live-clock">00:00:00</div></div>
+        <div class="nav-right">
+            <button id="preferenze-btn" class="btn-icon" title="Impostazioni" style="margin-right: 5px;"><i class="fa-solid fa-sliders"></i></button>
+            <div class="user-dropdown">
+                <div id="user-display" class="user-display-trigger"><i class="fa-solid fa-user-gear"></i></div>
+                <div id="dropdown-menu" class="dropdown-content hidden">
+                    <a href="admin.html" id="admin-link" class="dropdown-item hidden">
+                        <i class="fa-solid fa-gears"></i> <span>Admin</span>
+                    </a>
+                    <button id="logout-btn" class="dropdown-item text-danger"><i class="fa-solid fa-power-off"></i> <span>Esci</span></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="unified-container">
+        <div class="container" id="table-container"></div>
+    </main>
+
+    <div id="prefs-overlay" class="hidden"></div>
+    <div id="prefs-sidebar">
+        <div class="prefs-header">
+            <h3><i class="fa-regular fa-sliders"></i> Impostazioni</h3>
+            <button id="close-prefs-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="prefs-body">
+            
+            <div class="prefs-section">
+                <div class="prefs-section-header"><h4>Aspetto</h4><button class="btn-reset-section" onclick="resetAspetto()"><i class="fa-solid fa-rotate-left"></i></button></div>
+                <div class="prefs-control-col">
+                    <label class="prefs-label">Tema</label>
+                    <div class="segmented-control">
+                        <input type="radio" name="theme_mode" id="theme-light" value="light" onchange="applicaTema('light')"> <label for="theme-light">Chiaro</label>
+                        <input type="radio" name="theme_mode" id="theme-dark" value="dark" onchange="applicaTema('dark')"> <label for="theme-dark">Scuro</label>
+                        <input type="radio" name="theme_mode" id="theme-system" value="system" onchange="applicaTema('system')"> <label for="theme-system">Auto</label>
+                    </div>
+                </div>
+                <div class="prefs-control-col" style="margin-top: 20px;">
+                    <label class="prefs-label">Colore Sistema</label>
+                    <div class="color-palette-grid">
+                        <button onclick="cambiaColore('#1E293B')" class="btn-color-circle" style="background:#1E293B;" title="Default Blu Notte"></button>
+                        <button onclick="cambiaColore('#F59E0B')" class="btn-color-circle" style="background:#F59E0B;"></button>
+                        <button onclick="cambiaColore('#EF4444')" class="btn-color-circle" style="background:#EF4444;"></button>
+                        <button onclick="cambiaColore('#10B981')" class="btn-color-circle" style="background:#10B981;"></button>
+                        <button onclick="cambiaColore('#3B82F6')" class="btn-color-circle" style="background:#3B82F6;"></button>
+                        <button onclick="cambiaColore('#8B5CF6')" class="btn-color-circle" style="background:#8B5CF6;"></button>
+                        <div class="prefs-divider"></div>
+                        <div class="color-picker-wrapper"><input type="color" id="custom-color-picker" value="#1E293B" oninput="cambiaColore(this.value)"><i class="fa-solid fa-palette"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prefs-section">
+                <div class="prefs-section-header"><h4>Visualizzazione</h4><button class="btn-reset-section" onclick="resetTesto()"><i class="fa-solid fa-rotate-left"></i></button></div>
+                <div class="prefs-control-col">
+                    <label class="prefs-label">Densità</label>
+                    <div class="segmented-control">
+                        <input type="radio" name="density_mode" id="density-normal" value="normal" onchange="applicaDensita('normal')"><label for="density-normal">Normale</label>
+                        <input type="radio" name="density_mode" id="density-compact" value="compact" onchange="applicaDensita('compact')"><label for="density-compact">Compatta</label>
+                    </div>
+                </div>
+                <div class="range-group" style="margin-top: 20px;">
+                    <div class="range-labels"><span>Testo</span><span id="font-size-value" class="range-value">16px</span></div>
+                    <input type="range" id="font-size-range" min="12" max="28" step="1" oninput="applicaDimensioneTesto(this.value)">
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="notification-area"></div>
+    <script src="script/scriptDisplay.js"></script>
+</body>
+</html>

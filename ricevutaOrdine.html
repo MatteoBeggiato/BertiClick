@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ricevuta Ordine</title>
+    <link rel="stylesheet" href="style/styleRicevutaOrdine.css">
+    <link href="style/css/fontawesome.css" rel="stylesheet">
+    <link href="style/css/brands.css" rel="stylesheet">
+    <link href="style/css/solid.css" rel="stylesheet">
+    <script src="script/scriptRicevutaOrdine.js" defer></script>
+</head>
+<body>
+    
+    <div class="page-container" id="main-container" style="display:none;">
+        
+        <div class="receipt-left">
+            <h1>Sagra San Mariano</h1>
+            <div class="sub-header">RICEVUTA CLIENTE</div>
+            
+            <div class="big-number" id="cliente-numero-ordine">---</div>
+            
+            <div class="meta-info">
+                <span id="cliente-nome">Cliente: ---</span>
+                <span id="cliente-data">---</span>
+            </div>
+
+            <div id="cliente-sezioni"></div>
+
+            <div id="cliente-note-generali" style="margin-top: 10px; font-style: italic; font-size: 12px;"></div>
+
+            <div class="total-box" id="cliente-totale">
+                TOTALE: € 0.00
+            </div>
+
+            <div class="telegram-box" id="telegram-container" style="display:none;">
+                <div class="telegram-title">
+                    <i class="fa-brands fa-telegram"></i> Lascia una recensione!
+                </div>
+                <div class="telegram-instr">
+                    Cerca su Telegram: <strong>@SagraDiBertipagliaBot</strong><br>
+                    Avvialo e segui le indicazioni usando questo codice:
+                </div>
+                <div class="telegram-code" id="codice-recensione">---</div>
+            </div>
+
+            <div class="footer-msg">Grazie e Buon Appetito!</div>
+        </div>
+
+        <div class="receipt-right">
+            <h1>TICKET SERVIZIO</h1>
+            <div class="big-number" id="cameriere-numero-ordine">---</div>
+            
+            <div class="waiter-client-box" id="cameriere-nome">
+                ---
+            </div>
+
+            <div id="cameriere-lista"></div>
+
+            <div id="cameriere-note-generali" style="margin-top: 15px; border: 2px solid black; padding: 5px; font-weight:bold; display:none;"></div>
+        </div>
+
+    </div>
+
+</body>
+</html>

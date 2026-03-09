@@ -1,0 +1,53 @@
+{
+  "name": "BertiClick",
+  "version": "2.0.0",
+  "description": "Gestione ordini per la sagra",
+  "main": "script/index.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "author": "Matteo Beggiato",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "1.8.8",
+    "electron-builder": "^20.44.4"
+  },
+  "dependencies": {
+    "electron-updater": "^4.0.0"
+  },
+  "build": {
+    "appId": "com.berti.click",
+    "productName": "BertiClick",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "ia32"
+          ]
+        }
+      ],
+      "icon": "BertiClick.ico",
+      "artifactName": "${productName}_Setup_${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "warningsAsErrors": false
+    },
+    "icon": "BertiClick.ico",
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://mtbg.altervista.org/sagra/updates/"
+      }
+    ]
+  }
+}

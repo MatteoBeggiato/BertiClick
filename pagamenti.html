@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BertiClick - Gestione Pagamenti</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="shortcut icon" href="BertiClick.ico" />
+
+    <link rel="stylesheet" href="style/stylePagamenti.css" />
+</head>
+<body>
+
+    <div id="login-overlay" class="popup">
+        <div class="login-card">
+            <div class="login-logo"><i class="fa-solid fa-store"></i></div>
+            <h2>Bentornato!</h2>
+            <p class="login-subtitle">Sagra di San Mariano - Pagamenti</p>
+            
+            <div class="login-field">
+                <div class="input-with-icon">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="login-username" placeholder="Inserisci username">
+                </div>
+            </div>
+            <div class="login-field">
+                <div class="input-with-icon">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="login-password" placeholder="Inserisci password">
+                </div>
+            </div>
+            <button id="btn-esegui-login">
+                <span>Accedi</span> <i class="fa-solid fa-arrow-right-to-bracket"></i>
+            </button>
+            <div id="login-error" class="hidden">Credenziali errate. Riprova.</div>
+        </div>
+    </div>
+
+    <div id="popup-update" class="popup hidden">
+        <div class="popup-content">
+            <div class="popup-icon info"><i class="fa-solid fa-rocket"></i></div>
+            <h2 id="update-title">Aggiornamento</h2>
+            <p id="update-version-text"></p>
+            <div id="update-notes-text"></div>
+            <div class="popup-buttons">
+                <button id="update-cancel-btn">Chiudi</button>
+                <button id="update-confirm">Aggiorna</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification-area"></div>
+
+    <div class="container">
+        
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="brand-logo">
+                    <div class="logo-icon">SM</div>
+                    <div class="logo-text">
+                        <h3>Sagra</h3>
+                        <span>San Mariano</span>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <button class="nav-item active" onclick="switchTab('todo')" id="nav-todo">
+                        <i class="fa-solid fa-clock-rotate-left"></i> <span>Da pagare</span>
+                        <span class="badge-pill" id="badge-todo">0</span>
+                    </button>
+                    <button class="nav-item" onclick="switchTab('done')" id="nav-done">
+                        <i class="fa-solid fa-check-double"></i> <span>Storico pagati</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <a href="index.html" class="nav-item-bottom">
+                    <i class="fa-solid fa-cash-register"></i> <span>Cassa</span>
+                </a>
+                <a href="admin.html" id="admin-link" class="nav-item-bottom hidden">
+                    <i class="fa-solid fa-gears"></i> <span>Admin</span>
+                </a>
+                
+                <button id="preferenze-btn" class="nav-item-bottom" style="margin-top: 10px; border-top: 1px dashed rgba(255,255,255,0.2); padding-top: 20px;">
+                    <i class="fa-solid fa-sliders"></i> <span>Impostazioni</span>
+                </button>
+
+                <div class="user-profile">
+                    <div class="user-avatar"><i class="fa-solid fa-user"></i></div>
+                    <div class="user-info">
+                        <span id="user-name-display">Operatore</span>
+                        <small id="logout-btn" style="cursor:pointer; color: var(--accent-orange); font-weight: bold;">Esci</small>
+                    </div>
+                </div>
+                <div id="app-version" class="version-footer">v. 1.2.0</div>
+                <div id="sidebar-clock-pagamenti" style="font-size: 0.75rem; color: var(--text-muted); text-align: center; margin-top: 5px; font-weight: 600; letter-spacing: 1px;">
+                    --/--/---- --:--
+                </div>
+            </div>
+        </aside>
+
+        <main class="menu-center">
+            <header class="menu-header">
+                <div class="header-title-group">
+                    <h2 id="page-title">Ordini Da Pagare</h2>
+                </div>
+                
+                <div class="controls-wrapper">
+                    <div class="date-box" id="date-container" style="display: none;">
+                        <i class="fa-regular fa-calendar-check" style="color: var(--text-muted)"></i>
+                        <input type="date" id="data-ricerca">
+                    </div>
+                    <div class="search-bar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchInput" placeholder="Cerca ordine o cliente..." onkeyup="filtraCard()">
+                    </div>
+                </div>
+            </header>
+
+            <div id="ordersContainer" class="portate-grid">
+                </div>
+        </main>
+
+    </div>
+
+    <button id="calculator-fab" onclick="toggleCalculator()">
+        <i class="fa-solid fa-calculator" style="margin-right: 8px;"></i> Calcolatrice
+    </button>
+
+    <div id="rest-calculator" class="calc-hidden">
+        <div class="calc-header">
+            <span>CALCOLATRICE RAPIDA</span>
+            <button onclick="toggleCalculator()">&times;</button>
+        </div>
+        
+        <div class="calc-display-container">
+            <div id="calc-history"></div>
+            <div id="calc-main-display">0</div>
+        </div>
+        
+        <div class="calc-grid">
+            <button class="btn-danger-calc key op del" onclick="clearAll()">C</button>
+            <button class="key op" onclick="deleteLast()"><i class="fa-solid fa-delete-left"></i></button>
+            <button class="key op" onclick="appendOp('/')">÷</button>
+            <button class="key op" onclick="appendOp('*')">×</button>
+            
+            <button onclick="appendNum('7')">7</button>
+            <button onclick="appendNum('8')">8</button>
+            <button onclick="appendNum('9')">9</button>
+            <button class="key op" onclick="appendOp('-')">-</button>
+            
+            <button onclick="appendNum('4')">4</button>
+            <button onclick="appendNum('5')">5</button>
+            <button onclick="appendNum('6')">6</button>
+            <button class="key op" onclick="appendOp('+')">+</button>
+            
+            <button onclick="appendNum('1')">1</button>
+            <button onclick="appendNum('2')">2</button>
+            <button onclick="appendNum('3')">3</button>
+            <button class="btn-success-calc btn-equal" onclick="compute()">=</button>
+            
+            <button class="btn-zero" onclick="appendNum('0')">0</button>
+            <button onclick="appendNum('.')">.</button>
+        </div>
+    </div>
+
+    <div id="prefs-overlay" class="hidden"></div>
+    <div id="prefs-sidebar">
+        <div class="prefs-header">
+            <h3><i class="fa-solid fa-sliders"></i> Impostazioni</h3>
+            <button id="close-prefs-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="prefs-body">
+            
+            <div class="prefs-section">
+                <div class="prefs-section-header">
+                    <h4>Aspetto</h4>
+                    <button class="btn-reset-section" onclick="resetAspetto()" title="Ripristina aspetto"><i class="fa-solid fa-rotate-left"></i></button>
+                </div>
+                
+                <div class="prefs-control-col">
+                    <label class="prefs-label">Tema</label>
+                    <div class="segmented-control">
+                        <input type="radio" name="theme_mode" id="theme-light" value="light" onchange="applicaTema('light')">
+                        <label for="theme-light">Chiaro</label>
+                        
+                        <input type="radio" name="theme_mode" id="theme-dark" value="dark" onchange="applicaTema('dark')">
+                        <label for="theme-dark">Scuro</label>
+
+                        <input type="radio" name="theme_mode" id="theme-system" value="system" onchange="applicaTema('system')" checked>
+                        <label for="theme-system">Auto</label>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <label class="prefs-label">Colore Principale</label>
+                    <div class="color-palette-grid">
+                        <button onclick="cambiaColore('#1E293B')" class="btn-color-circle" style="background:#1E293B;"></button>
+                        <button onclick="cambiaColore('#3B82F6')" class="btn-color-circle" style="background:#3B82F6;"></button>
+                        <button onclick="cambiaColore('#10B981')" class="btn-color-circle" style="background:#10B981;"></button>
+                        <button onclick="cambiaColore('#EF4444')" class="btn-color-circle" style="background:#EF4444;"></button>
+                        <button onclick="cambiaColore('#F59E0B')" class="btn-color-circle" style="background:#F59E0B;"></button>
+                        <button onclick="cambiaColore('#8B5CF6')" class="btn-color-circle" style="background:#8B5CF6;"></button>
+                        <div class="prefs-divider"></div>
+                        <div class="color-picker-wrapper" title="Scegli colore personalizzato">
+                            <input type="color" id="custom-color-picker" value="#1E293B" oninput="cambiaColore(this.value, false)" onchange="cambiaColore(this.value, true)">
+                            <i class="fa-solid fa-palette"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prefs-section">
+                <div class="prefs-section-header">
+                    <h4>Visualizzazione Griglia</h4>
+                    <button class="btn-reset-section" onclick="resetVisualizzazione()" title="Ripristina visualizzazione"><i class="fa-solid fa-rotate-left"></i></button>
+                </div>
+                
+                <label class="prefs-label">Colonne Card Ordini</label>
+                <div class="modern-list-group">
+                    <label class="modern-list-item">
+                        <span>Automatico (Adattivo)</span>
+                        <input type="radio" name="layout_cols" value="auto" onchange="applicaLayout('auto')" checked>
+                        <div class="checkmark"><i class="fa-solid fa-check"></i></div>
+                    </label>
+                    <label class="modern-list-item">
+                        <span>2 Colonne fisse</span>
+                        <input type="radio" name="layout_cols" value="2" onchange="applicaLayout('2')">
+                        <div class="checkmark"><i class="fa-solid fa-check"></i></div>
+                    </label>
+                    <label class="modern-list-item">
+                        <span>3 Colonne fisse</span>
+                        <input type="radio" name="layout_cols" value="3" onchange="applicaLayout('3')">
+                        <div class="checkmark"><i class="fa-solid fa-check"></i></div>
+                    </label>
+                    <label class="modern-list-item">
+                        <span>4 Colonne fisse</span>
+                        <input type="radio" name="layout_cols" value="4" onchange="applicaLayout('4')">
+                        <div class="checkmark"><i class="fa-solid fa-check"></i></div>
+                    </label>
+                </div>
+
+                <div class="prefs-control-col" style="margin-top: 20px;">
+                    <label class="prefs-label">Densità</label>
+                    <div class="segmented-control">
+                        <input type="radio" name="density_mode" id="density-normal" value="normal" onchange="applicaDensita('normal')" checked>
+                        <label for="density-normal">Normale</label>
+                        
+                        <input type="radio" name="density_mode" id="density-compact" value="compact" onchange="applicaDensita('compact')">
+                        <label for="density-compact">Compatta</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prefs-section">
+                <div class="prefs-section-header">
+                    <h4>Dimensioni</h4>
+                    <button class="btn-reset-section" onclick="resetDimensioni()" title="Ripristina dimensioni"><i class="fa-solid fa-rotate-left"></i></button>
+                </div>
+                
+                <div class="range-group">
+                    <div class="range-labels"><span>Larghezza Sidebar</span><span id="sidebar-width-val" class="range-value">260px</span></div>
+                    <input type="range" id="range-sidebar" min="150" max="350" step="10" oninput="regolaLarghezza('sidebar', this.value)" value="260">
+                </div>
+                
+                <div class="range-group">
+                    <div class="range-labels"><span>Spaziatura Voci Sidebar</span><span id="sidebar-gap-val" class="range-value">10px</span></div>
+                    <input type="range" id="range-sidebar-gap" min="2" max="40" step="2" oninput="regolaSpaziaturaSidebar(this.value)" value="10">
+                </div>
+            </div>
+
+            <div class="prefs-section">
+                <div class="prefs-section-header">
+                    <h4>Testo</h4>
+                    <button class="btn-reset-section" onclick="resetTesto()" title="Ripristina Testo"><i class="fa-solid fa-rotate-left"></i></button>
+                </div>
+                <div class="range-group">
+                    <div class="range-labels" style="margin-bottom: 5px;">
+                        <span style="font-size: 0.8rem;">A</span>
+                        <span id="font-size-value" class="range-value">16px</span>
+                        <span style="font-size: 1.2rem; font-weight: bold;">A</span>
+                    </div>
+                    <input type="range" id="font-size-range" min="12" max="22" step="1" oninput="applicaDimensioneTesto(this.value)" value="16">
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script/scriptPagamenti.js"></script>
+
+</body>
+</html>
