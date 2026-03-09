@@ -1,0 +1,290 @@
+/* ============================================================
+   CONFIGURAZIONE CALIBRAZIONE
+   ============================================================ */
+:root {
+    --larghezza-totale: 210mm;
+    --posizione-taglio: 140mm; 
+    --gap-sicurezza: 0mm;
+}
+
+/* RESET */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: transparent; 
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Cambiato da center per permettere lo scroll dall'alto */
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px 0; /* Aggiunge spazio sopra e sotto per non tagliare il foglio */
+    
+    /* CAMBIO FONDAMENTALE: permette lo scroll verticale */
+    overflow-y: auto !important; 
+    overflow-x: hidden;
+}
+
+.page-container {
+    background-color: white;
+    width: var(--larghezza-totale);
+    /* Rimuovi min-height fisso se vuoi che il foglio si allunghi con i piatti */
+    min-height: 148mm; 
+    display: flex;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    flex-shrink: 0;
+    transform-origin: top center; 
+    margin-bottom: 20px; /* Spazio extra in fondo allo scroll */
+}
+
+/* === PARTE SINISTRA: CLIENTE (Invariata) === */
+.receipt-left {
+    width: calc(var(--posizione-taglio) - (var(--gap-sicurezza) / 2));
+    padding: 15px 20px 15px 15px;
+    border-right: 1px dashed #000; 
+    display: flex;
+    flex-direction: column;
+}
+
+/* === PARTE DESTRA: CAMERIERE (COMPATTATA) === */
+.receipt-right {
+    flex: 1; 
+    padding: 10px; /* Padding ridotto */
+    padding-left: calc(10px + (var(--gap-sicurezza) / 2));
+    display: flex;
+    flex-direction: column;
+}
+
+/* TIPOGRAFIA */
+h1 { font-size: 16px; text-transform: uppercase; text-align: center; margin-bottom: 5px; }
+.sub-header { text-align: center; font-size: 12px; margin-bottom: 10px; border-bottom: 1px solid #000; padding-bottom: 5px; }
+
+.big-number { 
+    font-size: 2.2em; 
+    font-weight: 900; 
+    text-align: center; 
+    line-height: 1; 
+    margin: 5px 0; 
+}
+
+.meta-info { font-size: 14px; margin-bottom: 10px; display: flex; justify-content: space-between; }
+
+.section-title { 
+    font-size: 16px; /* Leggermente ridotto */     
+    font-weight: 800;     
+    text-transform: uppercase; 
+    margin-top: 10px;     
+    margin-bottom: 5px;
+    border-bottom: 2px solid #000; 
+    padding-bottom: 2px;
+}
+
+/* TABELLE CLIENTE */
+table { width: 100%; border-collapse: collapse; margin-bottom: 5px; }
+th { text-align: left; font-size: 11px; border-bottom: 1px solid #000; padding: 2px 0; }
+td { font-size: 13px; vertical-align: top; padding: 4px 0; border-bottom: 1px dotted #ccc; }
+.col-qty { width: 30px; font-weight: bold; text-align: center; }
+.col-price { text-align: right; width: 60px; }
+.item-note { font-size: 11px; font-style: italic; display: block; }
+
+/* TOTALE */
+.total-box { 
+    margin-top: 20px; 
+    border: 2px solid #000; 
+    padding: 10px; 
+    text-align: right; 
+    font-size: 1.4em; 
+    font-weight: bold; 
+}
+
+/* BOX TELEGRAM */
+.telegram-box {
+    margin-top: 10px; 
+    margin-bottom: 10px;
+    padding: 8px;
+    border: 2px dashed #000; 
+    border-radius: 8px;
+    text-align: center;
+}
+.telegram-title { font-size: 13px; font-weight: bold; text-transform: uppercase; margin-bottom: 2px; }
+.telegram-instr { font-size: 11px; margin-bottom: 2px; line-height: 1.2; }
+.telegram-code {
+    font-size: 16px;
+    font-weight: 900;
+    font-family: 'Courier New', Courier, monospace;
+    background: #000;
+    color: #fff;
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-top: 2px;
+}
+.footer-msg { text-align: center; font-size: 12px; margin-top: 5px; font-style: italic; }
+
+/* === STILE CAMERIERE (GRIGLIA COMPATTA) === */
+
+/* Box Nome Tavolo/Cliente */
+.waiter-client-box { 
+    text-align: center; 
+    font-size: 14px; /* Ridotto */
+    font-weight: bold; 
+    border: 2px solid #000; 
+    padding: 3px; 
+    margin-bottom: 10px; 
+    background: #eee; /* Leggero grigio per stacco visivo (bianco in stampa b/n va bene) */
+}
+
+/* Contenitore della griglia */
+.waiter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* DUE COLONNE */
+    column-gap: 6px;
+    row-gap: 6px;
+}
+
+/* Il singolo "biglietto" del piatto */
+.waiter-item { 
+    border: 1px solid #000; 
+    padding: 4px; 
+    font-size: 12px; 
+    line-height: 1.1;
+    display: flex;
+    align-items: center; /* Centra verticalmente il numero col testo */
+    min-height: 35px; /* Altezza minima per uniformità */
+    background: #fff;
+    page-break-inside: avoid; /* Evita che si spezzi tra le pagine */
+}
+
+/* Se un elemento ha una nota lunga, può occupare 2 colonne (opzionale) */
+.waiter-item.has-note {
+    /* grid-column: span 2; */ /* Scommenta se vuoi che le note occupino tutta la riga */
+}
+
+/* Il cerchietto con la quantità */
+.qty-circle { 
+    flex-shrink: 0; /* Non si schiaccia */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000; 
+    color: #fff; 
+    width: 22px; height: 22px; /* Più piccolo */
+    border-radius: 50%; 
+    font-weight: bold; 
+    font-size: 13px;
+    margin-right: 6px; 
+}
+
+/* La nota dentro il box cameriere */
+.waiter-note-box {
+    display: block; /* Va a capo */
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-top: 2px;
+    border-top: 1px dotted #000;
+    padding-top: 1px;
+}
+
+.hidden { display: none; }
+
+/* STAMPA */
+/* Nascondi i tasti di controllo durante la stampa reale */
+@media print {
+    .print-controls, .no-print { display: none !important; }
+    body { background: white !important; padding: 0 !important; }
+    .page-container { transform: scale(1) !important; box-shadow: none; margin: 0; }
+}
+
+/* Aggiungi queste regole in fondo al file CSS */
+
+.print-controls {
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 10px 20px;
+    border-radius: 50px;
+    backdrop-filter: blur(5px);
+}
+
+.btn-control {
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    transition: transform 0.2s;
+}
+
+.btn-control:active {
+    transform: scale(0.9);
+}
+
+.btn-close {
+    background-color: #ef4444;
+    color: white;
+}
+
+.btn-print {
+    background-color: #3b82f6;
+    color: white;
+}
+
+/* IMPORTANTE: Nascondi i controlli durante la stampa */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    body {
+        padding: 0;
+        background: white;
+    }
+}
+
+/* STAMPA: Forza le dimensioni reali e rimuove intestazioni/footer del browser */
+@media print {
+    /* Questa regola rimuove intestazione e piè di pagina del browser */
+    @page { 
+        margin: 0; 
+        size: landscape; 
+    }
+
+    body { 
+        background: white !important; 
+        padding: 0 !important; 
+        margin: 0 !important;
+    }
+
+    .print-controls, .no-print { 
+        display: none !important; 
+    }
+
+    .page-container { 
+        box-shadow: none; 
+        border: none; 
+        width: 100vw; /* Usa l'intera larghezza disponibile */
+        height: 100vh; /* Usa l'intera altezza disponibile */
+        transform: scale(1) !important; 
+        margin: 0 !important;
+        padding: 10mm; /* Aggiungi un piccolo padding interno se il contenuto tocca i bordi del foglio */
+    }
+}
+
+@media print {
+    body { 
+        overflow: visible !important; 
+        align-items: flex-start;
+        padding: 0 !important;
+    }
+    /* Forza i margini a zero per eliminare intestazioni/footer del browser */
+    @page { margin: 0; size: landscape; }
+}
